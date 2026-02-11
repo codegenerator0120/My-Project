@@ -587,3 +587,4 @@
 2026-02-06T15:29:26 — chore: pin dependency versions in lockfile
 2026-02-09T11:14:06 — docs: document environment variables for deployment
 2026-02-10T14:09:55 — refactor: extract validation helpers for reuse
+2026-02-11T17:42:08 — fix(api): handle empty payload in request handler
