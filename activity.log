@@ -592,3 +592,4 @@
 2026-02-13T16:18:59 — perf: reduce redundant JSON parsing in background worker
 2026-02-17T09:08:10 — feat: support CSV export for monthly summary reports
 2026-02-18T10:32:08 — chore(ci): update cache keys for faster pipeline runs
+2026-02-19T13:50:37 — fix(db): close pooled connection on graceful shutdown
