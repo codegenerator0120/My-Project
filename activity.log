@@ -596,3 +596,4 @@
 2026-02-20T11:04:58 — docs: add troubleshooting steps for local development
 2026-02-23T15:08:30 — refactor: simplify error mapping in HTTP middleware
 2026-02-24T11:47:15 — feat: add structured logging for unhandled exceptions
+2026-02-25T16:25:59 — chore: normalize line endings in configuration files
