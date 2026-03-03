@@ -598,3 +598,4 @@
 2026-02-24T11:47:15 — feat: add structured logging for unhandled exceptions
 2026-02-25T16:25:59 — chore: normalize line endings in configuration files
 2026-03-02T11:25:42 — fix(cron): correct timezone handling in scheduled jobs
+2026-03-03T10:16:50 — test: stub external HTTP client in integration tests
