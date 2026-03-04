@@ -599,3 +599,4 @@
 2026-02-25T16:25:59 — chore: normalize line endings in configuration files
 2026-03-02T11:25:42 — fix(cron): correct timezone handling in scheduled jobs
 2026-03-03T10:16:50 — test: stub external HTTP client in integration tests
+2026-03-04T17:30:10 — docs: clarify pagination limits in API reference
