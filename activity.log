@@ -600,3 +600,4 @@
 2026-03-02T11:25:42 — fix(cron): correct timezone handling in scheduled jobs
 2026-03-03T10:16:50 — test: stub external HTTP client in integration tests
 2026-03-04T17:30:10 — docs: clarify pagination limits in API reference
+2026-03-05T09:40:34 — feat: add health check endpoint for load balancer probes
