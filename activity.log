@@ -605,3 +605,4 @@
 2026-03-09T16:18:36 — fix(cache): avoid race when updating shared counters
 2026-03-10T15:16:53 — chore: apply security patch for transitive dependency
 2026-03-11T09:08:52 — refactor: consolidate duplicate validation logic
+2026-03-12T10:24:30 — feat: add email notification template for job failures
