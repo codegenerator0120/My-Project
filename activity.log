@@ -607,3 +607,4 @@
 2026-03-11T09:08:52 — refactor: consolidate duplicate validation logic
 2026-03-12T10:24:30 — feat: add email notification template for job failures
 2026-03-13T16:01:32 — docs: update changelog for upcoming release
+2026-03-16T17:55:06 — fix(profile): guard against missing user in profile route
