@@ -608,3 +608,4 @@
 2026-03-12T10:24:30 — feat: add email notification template for job failures
 2026-03-13T16:01:32 — docs: update changelog for upcoming release
 2026-03-16T17:55:06 — fix(profile): guard against missing user in profile route
+2026-03-17T13:14:21 — test: add regression test for login redirect loop
