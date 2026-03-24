@@ -1,10 +1,12 @@
 """
 Generate sparse Git commits on weekdays only, excluding US federal holidays.
-Date range: five years before today through today (inclusive).
+Date range: configurable start (years back from today) through end (today,
+N days ago, or N months ago), inclusive.
 """
 from __future__ import annotations
 
 import argparse
+import calendar
 import os
 import random
 import subprocess
@@ -29,6 +31,18 @@ def subtract_years(d: date, years: int) -> date:
         return d.replace(year=y)
     except ValueError:
         return d.replace(year=y, month=2, day=28)
+
+
+def subtract_months(d: date, months: int) -> date:
+    """Calendar month subtraction; clamps day to last day of target month."""
+    y, m = d.year, d.month
+    m -= months
+    while m <= 0:
+        m += 12
+        y -= 1
+    last = calendar.monthrange(y, m)[1]
+    day = min(d.day, last)
+    return date(y, m, day)
 
 
 def us_federal_holidays(years: range) -> holidays.HolidayBase:
@@ -107,6 +121,23 @@ def main() -> int:
         default=5,
         help="How many years back from today to start (default: 5)",
     )
+    p.add_argument(
+        "--until-days-ago",
+        type=int,
+        default=-1,
+        metavar="N",
+        help=(
+            "End date is N calendar days before today (e.g. 7 = one week ago). "
+            "Default -1: use --until-months-ago / today instead."
+        ),
+    )
+    p.add_argument(
+        "--until-months-ago",
+        type=int,
+        default=0,
+        metavar="N",
+        help="End date is N calendar months before today (0 = end today; default: 0)",
+    )
     p.add_argument("--seed", type=int, default=None, help="RNG seed for reproducibility")
     p.add_argument(
         "--min-gap",
@@ -136,7 +167,20 @@ def main() -> int:
 
     today = date.today()
     start = subtract_years(today, args.years)
-    eligible = eligible_weekdays(start, today)
+    if args.until_days_ago >= 0:
+        end = today - timedelta(days=args.until_days_ago)
+    elif args.until_months_ago > 0:
+        end = subtract_months(today, args.until_months_ago)
+    else:
+        end = today
+    if start > end:
+        print(
+            f"Invalid range: start {start} is after end {end}.",
+            file=sys.stderr,
+        )
+        return 1
+
+    eligible = eligible_weekdays(start, end)
     commit_dates = pick_commit_dates(
         eligible,
         seed=args.seed,
@@ -144,7 +188,7 @@ def main() -> int:
         max_gap_business_days=args.max_gap,
     )
 
-    print(f"Range: {start} .. {today} ({len(eligible)} eligible weekdays)")
+    print(f"Range: {start} .. {end} ({len(eligible)} eligible weekdays)")
     print(f"Commits to create: {len(commit_dates)}")
 
     if args.dry_run:
